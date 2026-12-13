@@ -28,9 +28,9 @@ For comprehensive implementation details, API references, and code walkthroughs,
 
 ## 4.1. Go SDK (`xngin-go`)
 
-The Go SDK provides an idiomatic, concurrent server framework and codec for building high-performance XNAP agents. At its core, the SDK defines the `Server` struct (`[agents/go/xngin/server.go:197-205](https://github.com/ne4u/nginx-xngin/blob/main/agents/go/xngin/server.go#L197-L205)`), which manages incoming connections, parses multiplexed frames, and dispatches individual request streams to concurrent worker goroutines.
+The Go SDK provides an idiomatic, concurrent server framework and codec for building high-performance XNAP agents. At its core, the SDK defines the `Server` struct ([agents/go/xngin/server.go:197-205](https://github.com/ne4u/nginx-xngin/blob/main/agents/go/xngin/server.go#L197-L205)), which manages incoming connections, parses multiplexed frames, and dispatches individual request streams to concurrent worker goroutines.
 
-Developers implement the `Handler` interface (`[agents/go/xngin/server.go:165-169](https://github.com/ne4u/nginx-xngin/blob/main/agents/go/xngin/server.go#L165-L169)`) or use the `HandlerFunc` adapter (`[agents/go/xngin/server.go:185-189](https://github.com/ne4u/nginx-xngin/blob/main/agents/go/xngin/server.go#L185-L189)`) to evaluate incoming `Request` structs (`[agents/go/xngin/server.go:13-42](https://github.com/ne4u/nginx-xngin/blob/main/agents/go/xngin/server.go#L13-L42)`) and return a structured `Verdict` (`[agents/go/xngin/server.go:59-85](https://github.com/ne4u/nginx-xngin/blob/main/agents/go/xngin/server.go#L59-L85)`). The SDK also supports `EarlyHandler` (`[agents/go/xngin/server.go:180-182](https://github.com/ne4u/nginx-xngin/blob/main/agents/go/xngin/server.go#L180-L182)`) for early evaluation before the request body finishes uploading.
+Developers implement the `Handler` interface ([agents/go/xngin/server.go:165-169](https://github.com/ne4u/nginx-xngin/blob/main/agents/go/xngin/server.go#L165-L169)) or use the `HandlerFunc` adapter ([agents/go/xngin/server.go:185-189](https://github.com/ne4u/nginx-xngin/blob/main/agents/go/xngin/server.go#L185-L189)) to evaluate incoming `Request` structs ([agents/go/xngin/server.go:13-42](https://github.com/ne4u/nginx-xngin/blob/main/agents/go/xngin/server.go#L13-L42)) and return a structured `Verdict` ([agents/go/xngin/server.go:59-85](https://github.com/ne4u/nginx-xngin/blob/main/agents/go/xngin/server.go#L59-L85)). The SDK also supports `EarlyHandler` ([agents/go/xngin/server.go:180-182](https://github.com/ne4u/nginx-xngin/blob/main/agents/go/xngin/server.go#L180-L182)) for early evaluation before the request body finishes uploading.
 
 Title: Go SDK Code Entity Flow
 ```mermaid
@@ -56,7 +56,7 @@ For detailed protocol mapping, codec internals, `ja4.go` fingerprinting utilitie
 
 ## 4.2. Rust SDK (`xngin-rs`)
 
-The Rust SDK (`xngin-rs`) offers a memory-safe, asynchronous framework for building XNAP agents. Structured around core modules declared in `[agents/rust/src/lib.rs:1-40](https://github.com/ne4u/nginx-xngin/blob/main/agents/rust/src/lib.rs#L1-L40)`, the crate exposes a robust API for parsing frames (`proto.rs`), zero-copy serialization, and asynchronous server event loops (`server.rs`) using `tokio`.
+The Rust SDK (`xngin-rs`) offers a memory-safe, asynchronous framework for building XNAP agents. Structured around core modules declared in [agents/rust/src/lib.rs:1-40](https://github.com/ne4u/nginx-xngin/blob/main/agents/rust/src/lib.rs#L1-L40), the crate exposes a robust API for parsing frames (`proto.rs`), zero-copy serialization, and asynchronous server event loops (`server.rs`) using `tokio`.
 
 Agents handle multiplexed streams with bounded concurrency via stream semaphores, supporting both standard request-response evaluation and asynchronous response taps.
 
@@ -80,9 +80,9 @@ For Cargo workspace configuration, async reactor details, test harnesses, and pr
 
 ## 4.2.1. Rust Body Decoding & Sinks
 
-The Rust SDK provides specialized streaming decoders and sink abstractions for handling compressed request and response bodies. Implemented across `[agents/rust/src/stream_decode.rs:1-179](https://github.com/ne4u/nginx-xngin/blob/main/agents/rust/src/stream_decode.rs#L1-L179)` and related sink modules, the decoder manages multi-format content encodings (gzip, deflate, zlib, brotli, zstd) with per-thread LIFO scratch pools (`[agents/rust/src/stream_decode.rs:82-100](https://github.com/ne4u/nginx-xngin/blob/main/agents/rust/src/stream_decode.rs#L82-L100)`) to minimize allocation overhead under high throughput.
+The Rust SDK provides specialized streaming decoders and sink abstractions for handling compressed request and response bodies. Implemented across [agents/rust/src/stream_decode.rs:1-179](https://github.com/ne4u/nginx-xngin/blob/main/agents/rust/src/stream_decode.rs#L1-L179) and related sink modules, the decoder manages multi-format content encodings (gzip, deflate, zlib, brotli, zstd) with per-thread LIFO scratch pools ([agents/rust/src/stream_decode.rs:82-100](https://github.com/ne4u/nginx-xngin/blob/main/agents/rust/src/stream_decode.rs#L82-L100)) to minimize allocation overhead under high throughput.
 
-The `BodySink` trait (`[agents/rust/src/lib.rs:16](https://github.com/ne4u/nginx-xngin/blob/main/agents/rust/src/lib.rs#L16)`) enables streaming scan interfaces over asynchronous taps, enforcing decoded byte caps and re-window limits.
+The `BodySink` trait ([agents/rust/src/lib.rs:16](https://github.com/ne4u/nginx-xngin/blob/main/agents/rust/src/lib.rs#L16)) enables streaming scan interfaces over asynchronous taps, enforcing decoded byte caps and re-window limits.
 
 Title: Rust Body Decoding Pipeline
 ```mermaid
